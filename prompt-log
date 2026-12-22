@@ -7,5 +7,457 @@ Rules for this entire conversation:
 4. Use requirements vocabulary precisely: requirement, constraint, business rule, assumption, design decision, quality attribute, derived requirement.
 5. When I give you evidence (a transcript, a document, field notes), base your answer only on that evidence. Anything you add from general knowledge must be labelled [NOT FROM YOUR EVIDENCE] and listed separately at the end.
 
+# SEN 207 Group AI Prompt Log
+
+- **Project:** SEN 207 Group Project 2026/2027, Nile University of Nigeria
+- **Group:** SEN207 Group Project
+- **Domain:** NACOS dues payment verification and receipt issuing
+- **Stage covered:** Stage 1, framing the problem
+- **AI tool:** Claude (model: Claude Opus 5.6)
+- **Date of session:** Tuesday 22 December 2026 (times are Africa/Lagos)
+- **Prompt issued by:** _to be filled in by the group_
+
+**About this log.** Prompts and responses are in order and unedited, including typing errors and the template pasted inside itself in Prompt 3. The one change is in Prompt 5, where the file path of the attachment is replaced by the document's name. The log was compiled by the AI tool at the group's request (Prompt 8), so the group should check it against the original chat. The "Group check" lines are for the group to complete.
+
+| No. | Time | Purpose |
+|---|---|---|
+| 1 | 17:36 | Set the house rules |
+| 2 | 17:37 | Say that existing work will be pasted |
+| 3 | 17:39 | Stage 1 framing prompt |
+| 4 | 17:41 | Ask whether the framing is sufficient |
+| 5 | 17:42 | Ask again, with the project brief attached |
+| 6 | 17:44 | Ask for the questions needed to improve the framing |
+| 7 | 17:58 | Answer the questions |
+| 8 | 18:01 | Ask for this log |
+| 9 | 18:04 | Give the group name for the log |
+
+---
+
+# Prompt 1 (17:36)
+
+```text
+You are assisting me with a requirements engineering project for SEN 207, 
+Software Requirements Engineering, at Nile University of Nigeria. I am a 
+200-level software engineering student. I am assessed on my own understanding, 
+not on your output. 
+  
+Rules for this entire conversation: 
+  
+1. Do not invent facts about my domain, my organisation or my stakeholders. 
+   Where you need information I have not given you, stop and list it as a 
+   numbered question for me. Do not answer it yourself. 
+  
+SEN 207 Group Project 2026/2027  ·  page 3 
+2. Mark anything you are unsure about with [ASSUMPTION] and state what would 
+   confirm or refute it. 
+  
+3. Do not propose a technical solution unless I ask for one. We are working on 
+   the problem, not the solution. 
+  
+4. Use requirements vocabulary precisely: requirement, constraint, business 
+   rule, assumption, design decision, quality attribute, derived requirement. 
+  
+5. When I give you evidence (a transcript, a document, field notes), base your answer only on that evidence. Anything you add from general knowledge must 
+   be labelled [NOT FROM YOUR EVIDENCE] and listed separately at the end. 
+  
 Confirm you understand these five rules, then wait for my first task.
+```
+
+# Response 1
+
+I understand all five rules, and I'll apply them for this whole conversation:
+
+1. **No invented facts.** If I need something about your domain, organisation or stakeholders that you haven't given me, I'll stop and list it as a numbered question for you, without answering it myself.
+2. **Uncertainty is marked.** Anything I'm unsure of gets an [ASSUMPTION] tag, along with what would confirm or refute it.
+3. **Problem, not solution.** I won't propose a technical solution unless you ask for one.
+4. **Precise vocabulary.** I'll keep requirement, constraint, business rule, assumption, design decision, quality attribute and derived requirement distinct. If something you write seems to be in the wrong category, I'll say so and explain why.
+5. **Evidence first.** When you give me evidence, my answer will rest only on that. Anything from general knowledge will be labelled [NOT FROM YOUR EVIDENCE] and listed separately at the end.
+
+Since you're assessed on your own understanding, I'll also show my reasoning so you can check it, challenge it and defend the result yourself.
+
+I'm ready for your first task.
+
+**Group check:** _to be completed by the group_
+
+---
+
+# Prompt 2 (17:37)
+
+```text
+i shall paste what i have already started following the house rules to make it accurate
+```
+
+# Response 2
+
+Go ahead and paste it. If it's long, you can split it across several messages; just tell me when you've sent the last part.
+
+To help me check it properly, please include these if you can:
+
+1. Which part of the project is this (for example, the problem statement, stakeholder analysis, elicitation notes or requirements list)?
+2. What does the brief or marking rubric ask for in that part?
+3. Which statements come from real evidence, such as interviews, documents or observation, and which are your group's own ideas?
+
+I'll flag unsupported claims, miscategorised items, and vague or untestable wording, and explain the reason for each. Where a fix depends on facts I don't have, I'll ask you instead of filling the gap. The corrections will then be yours to make, so the work stays something you can defend.
+
+**Group check:** _to be completed by the group_
+
+---
+
+# Prompt 3 (17:39)
+
+```text
+My group is working on the following: «My group is working on the following: «NACOS is the Nigerian Association of Computing Students, the faculty student association; when a member pays dues, the student executives are responsible for verifying the payment and issuing the receipt. After paying, a student submits their details and evidence of payment and then waits for an executive to confirm the payment and issue a receipt; in my own experience this took about 20 minutes, and until the receipt arrives the student cannot tell whether their payment has been received».
+ 
+Help me frame this as a requirements problem rather than a software problem.
+(a) State the business problem in two sentences, with no mention of software.
+(b) List the business goals a system would serve here, and for each one state
+how the organisation would know it had been achieved.
+(c) Draw the system boundary: what is inside the system, what is outside but
+interacts with it, and what is outside and irrelevant.
+(d) List everything I have told you that is actually a solution decision
+rather than a need, and restate each as the need underneath it.
+(e) List every question you would need answered before this framing could be
+trusted.
+Apply rule 1: do not fill those gaps yourself.». follow the house rules and be very strict in your reasoning
+```
+
+# Response 3
+
+Your evidence is one paragraph, from the student side only, and the only measurement in it is one person's recollection. This framing is therefore provisional.
+
+## (a) Business problem
+
+After paying dues, a NACOS member cannot tell whether the payment has been received until an executive verifies it and issues a receipt. In the one case reported, this took about 20 minutes.
+
+This does not claim that the delay is typical, that it causes harm, or that executives see it as a problem. You have given no evidence for any of these.
+
+## (b) Business goals
+
+You have not told me any goal stated by NACOS, so I inferred all three. The missing targets are questions for you in (e).
+
+| Goal | How NACOS would know it was achieved |
+|---|---|
+| **G1.** Members know whether their payment has been received. [ASSUMPTION] | The share of paid members who can correctly state their payment's status at a set point after paying reaches an agreed target (Q8). |
+| **G2.** Members wait less time for confirmation. [ASSUMPTION] | The time from submission to receipt, measured over many payments, falls from a baseline (Q5) to an agreed target (Q8). |
+| **G3.** Receipts are issued only for payments that were actually received. [ASSUMPTION] | Comparing receipts issued with money received shows no unmatched receipts. |
+
+- **G1 and G2:** confirmed if executives and several members independently name them as important, and refuted if they do not.
+- **G3:** confirmed if executives say this is why they verify, and refuted if they give another reason. You gave no evidence that it currently fails, so it may be a goal to *preserve*, not improve.
+- **G1 and G2 are different goals.** A member could wait just as long but know the status throughout.
+
+## (c) System boundary
+
+Here, "system" means the work of confirming dues payments, not software.
+
+| Zone | Items |
+|---|---|
+| **Inside** | Receiving the member's details and evidence; verifying the payment; issuing the receipt; making the payment's status known to the member |
+| **Outside, interacts** | The paying member; the verifying executives; the source executives check payments against [ASSUMPTION] |
+| **Outside, irrelevant** | Setting the dues amount; spending the dues; other NACOS activities [ASSUMPTION for all three] |
+
+- **Status:** this is inside because of G1. In your account, only the receipt tells the member anything.
+- **Executives:** I treated them as actors who interact with the system. You could place them inside, since they do the work, so be ready to defend your choice.
+- **Checking source:** confirmed or refuted by asking executives what they check (Q3).
+- **Irrelevant items:** refuted if any of them changes how a payment is verified, for example if different members owe different amounts.
+
+## (d) Solution decisions and underlying needs
+
+You proposed no software features. These are design decisions already built into the current process:
+
+| What you told me | Need underneath |
+|---|---|
+| The student submits details and evidence of payment | NACOS needs to link a payment to the member who made it and establish that it is genuine. |
+| An executive confirms the payment | Someone accountable to NACOS needs to establish that the payment was received. |
+| A receipt is issued | The member needs to know that the payment was received, and possibly to prove it later. [ASSUMPTION: confirmed if members are ever asked for the receipt, Q7] |
+| The member learns the outcome only when the receipt arrives | The member needs to know the payment's status when it matters to them. |
+
+- **Possible business rule:** "executives are responsible for verifying" may be a rule, not a changeable decision. If NACOS mandates it, it constrains any solution (Q2).
+- **Not a solution decision:** "about 20 minutes" is an observation. It is also not a requirement.
+- **Hidden assumption:** part (b) of your prompt says "a system would serve", which presumes a new system is needed. That has not been shown.
+
+## (e) Questions to answer
+
+**Organisation and rules**
+1. Is your scope one faculty's association, or NACOS more widely?
+2. Is there a written rule on who may verify payments and issue receipts? Which executive roles do it?
+
+**Current process**
+
+3. How do members pay, and what exactly do executives check the payment against?
+4. What details and evidence are submitted, how, and to whom?
+5. How long does confirmation take across many payments, including the shortest and longest cases?
+6. What happens within that time: active checking, or waiting for an executive to be available?
+
+**Importance and goals**
+
+7. What do members need the receipt for, and what happens if they do not have it?
+8. What waiting time would members and executives each consider acceptable, and by when should members know their status?
+9. Do executives consider this a problem? What difficulties do they face?
+10. How many members pay, and are payments concentrated in certain periods?
+
+**Exceptions**
+
+11. What happens when a payment cannot be verified, the evidence is wrong, or a receipt never arrives?
+12. Have there been false, duplicate or disputed payments?
+
+**Evidence quality**
+
+13. Was the 20 minutes timed or estimated, when did it happen, and was it one payment or several?
+14. Have other members had the same experience?
+15. Who else is affected by or relies on dues records?
+
+Start with **Q3, Q6 and Q9**. They could change the problem statement itself, and only executives can answer them reliably.
+
+## [NOT FROM YOUR EVIDENCE]
+
+- I know NACOS as a national body with institutional chapters, usually written "Nigeria Association of Computing Students". You called it "the faculty student association", so check the official name and which level you mean.
+- One person's recollection is generally too weak to serve as a baseline.
+
+Before you use this, try defending two points in your own words: where you placed the executives in (c), and why G1 and G2 are separate goals.
+
+**Group check:** _to be completed by the group_
+
+---
+
+# Prompt 4 (17:41)
+
+```text
+is it sufficient as framing the problem
+```
+
+# Response 4
+
+**Not yet. It is sufficient as a first draft to plan your elicitation from, but not as a final problem framing.** The structure covers all five parts you asked for; the weakness is the evidence beneath it.
+
+**What holds up now**
+- The problem is stated without software.
+- The needs are separated from the current process design.
+- The gaps are visible as assumptions and questions.
+
+**What stops it being trusted**
+1. **There is one viewpoint.** Everything comes from a student's side. Executives do the verifying, and you have no evidence from them.
+2. **There is one data point.** "About 20 minutes" cannot show that the delay is typical.
+3. **There is no evidence of consequence.** You have shown that members wait without knowing, but not that this costs anyone anything. This is the most serious gap, because a marker could fairly ask, "Why is this a problem?"
+4. **The goals are inferred.** I derived G1 to G3, and nobody in NACOS has confirmed them. They also have no targets.
+
+**Minimum work to make it sufficient**
+- Interview at least one executive who verifies payments, covering Q2, Q3, Q6, Q9, Q11 and Q12.
+- Ask several other members about Q7, Q8 and Q14.
+- Get timings for several payments (Q5), from records if they exist.
+- Revise (a) to (d) using what you find, and replace each [ASSUMPTION] with evidence or remove it.
+
+Be prepared for the problem to change. If executives say the wait is mostly due to their availability, or that false payment evidence is their main concern, the problem statement should change to reflect that.
+
+I'm judging this on requirements engineering grounds, not against your marking criteria, which I haven't seen. So:
+
+1. What does the brief or rubric require for this section?
+2. Does this stage expect framing *before* elicitation, or framing already supported by evidence? If it is before, this may be close to enough once you have reworked it in your own words.
+3. Can your group reach an executive, and by when?
+
+If you paste the rubric section, I can check the framing against it line by line.
+
+**Group check:** _to be completed by the group_
+
+---
+
+# Prompt 5 (17:42)
+
+```text
+[Attached: SEN 207 Group Project - Requirements Engineering with AI (PDF)] with this is it sufficient
+```
+
+# Response 5
+
+**Not yet. The AI part of Stage 1 is done, but your part isn't.** I also need to correct my last answer: I said you needed interviews before the framing was sufficient. The brief puts framing in week 1 and interviews in week 2, so honest gaps are acceptable at this stage.
+
+## Against the Stage 1 deliverables
+
+| Required | Status |
+|---|---|
+| Two-sentence description in your own words | Done, if your group wrote it before using AI |
+| Problem framing (1 page) | Drafted, but needs condensing into your own words |
+| Goal list | Drafted, but all three goals are my inference |
+| System boundary | Drafted as a table; your group must agree and defend it |
+| Question list **with your answers beside it** | **Missing:** 15 questions, no answers |
+| Confirmed access to at least two people | **Not shown** |
+
+## Against the brief's own checks
+
+- **Technology in (a) or (b)?** I find none.
+- **Anything in the boundary NACOS has no authority over?** You can't tell until you know how members pay and what executives check (Q3).
+- **[ASSUMPTION] tags?** There are some, but I missed two in (d): that NACOS needs to establish a payment is "genuine", and that the verifier must be "accountable to NACOS". Your evidence says neither. Asking executives why they verify, and to whom they answer, would confirm or refute both.
+
+## What to do now
+
+1. **Secure access first.** The brief wants two people *who do the work*. Here that most clearly means executives who verify payments, not just members who pay. By the end of week 1 you must name both and say when you will interview them. If you can't, it says to change domain now.
+2. **Answer the 15 questions.** Give a source for each answer, or write "not yet known: ask [role]". Don't guess.
+3. **Check what you may see.** Payment evidence may contain private details, and the brief warns against data you aren't permitted to see.
+4. **Make the 20 minutes traceable.** Record whose experience it was, when it happened, and whether it was timed or estimated.
+5. **Log this whole conversation unedited.** Your framing prompt had the template pasted inside itself, with the « » marks left in. Leave that as it is, because the brief penalises edited logs.
+
+Stage 1 is ready once access is confirmed, every question has an answer or an honest gap, and the page is in your own words.
+
+**Which executives can you reach, and has either agreed to an interview?**
+
+**Group check:** _to be completed by the group_
+
+---
+
+# Prompt 6 (17:44)
+
+```text
+okay ask me the questions needed so you can make a sufficient framing of the problem
+```
+
+# Response 6
+
+Answer in your own words, and for each one say **how you know**: I experienced it, I saw it, someone told me (their role), or a document says so. If you don't know, write "not known". That is a valid answer, and better than a guess.
+
+**A. Scope and access**
+1. Which NACOS body are you studying: one faculty's or department's association, or something wider? What is its exact official name?
+2. Which two people who do the verifying work can you interview? Give their roles only, and say whether each has agreed and when.
+
+**B. Your own experience**
+
+3. When did you pay, and was the 20 minutes timed or estimated? Did it happen once or more than once?
+4. Describe what you did, step by step, from deciding to pay until you had the receipt.
+5. What details and evidence did you submit, how, and to whom?
+6. What form did the receipt take, and how did it reach you?
+7. What, if anything, did the wait stop you from doing or cost you?
+8. What have you needed the receipt for since then?
+
+**C. Other members**
+
+9. Has any other member described their experience to you? What did they say?
+
+**D. The executives' side**
+
+10. Which executive roles verify payments and issue receipts, and who or what gave them that responsibility?
+11. What do they check a payment against?
+12. What happens between a submission arriving and the receipt going out?
+13. What happens when a payment can't be verified?
+14. What do executives themselves find difficult about this work, if anything?
+15. What records of payments and receipts are kept, and who uses them?
+
+**E. Your group's position**
+
+16. Why did your group choose this process?
+17. Is there any part of dues collection that your group has already decided to leave out? Why?
+
+You can probably answer A, B and E today. **Don't guess at section D.** Unless an executive has told you or you have seen it yourself, write "not known", and those questions go into your interviews.
+
+Once you reply, I'll revise the framing using only your answers and keep the unknowns as marked gaps. You'll then need to condense it to one page in your own words.
+
+**Group check:** _to be completed by the group_
+
+---
+
+# Prompt 7 (17:58)
+
+```text
+1I'm under the department of software engineering in the faculty of computing which NACOS covers. 2The president and financial secretary. 3I paid at the start of the session and no the 20 minutes is my own estimate but it's within the range of >= 5mins 4. my payment was made from pasting the account number sent through the Nacos whatsapp group then i filled the link for a google form which i also got from the whatsapp which required personal information and the payment evidence then after it was verified i was sent an email with my receipt.5 i submitted my name student id number my year my department 6 it was a pdf attachment sent through email 7 no i didn't 8 i used the receipt to collect the NACOS t shirt 9 no the other members have not 10 i don't know which executive does that but in the receipt the finanacial secretary's name and signature was in it11 i'm not sure i'm not apart of the executives12-15 are questions the elicitation lead has to ask the executives during the interview 16. Because it has a clear structure and is something that we believe would give us a better understanding of this course17we haven't left out anything yet but anything that includes sensitive information must be redacted
+```
+
+# Response 7
+
+**Your answers change the framing. You said the wait cost you nothing, so you have no evidence that delay is a problem.** What you do have is a gap in knowing the payment's status, plus a use for the receipt.
+
+## Revised framing (v0.2)
+
+**(a) Business problem**
+
+After paying dues, a NACOS member has no confirmation that the payment was received until the receipt arrives. The member who reported this later used that receipt to collect a NACOS T-shirt, so the receipt served as more than an acknowledgement.
+
+**(b) Business goals:** all [ASSUMPTION] until NACOS confirms or rejects them
+
+| Goal | Your evidence | How NACOS would know |
+|---|---|---|
+| **G1.** Members know whether their payment was received | Your account of waiting | Share of paid members who can correctly state their status; target not known |
+| **G2.** Paid members can show that they paid | You used the receipt to collect a T-shirt | Share of paid members able to show proof when asked; target not known |
+| **G3.** Receipts go only to members whose payment was received | None yet | No receipts without a matching payment |
+
+I removed "shorter waiting time" as a goal. Restore it only if other members or executives say the wait matters.
+
+**(c) System boundary**
+
+| Zone | Items |
+|---|---|
+| **Inside** | Receiving member details and payment evidence; verifying payment; issuing the receipt; making status known |
+| **Outside, interacts** | Paying member; whoever verifies (role not known); the account paid into; whoever hands out T-shirts |
+| **Outside, irrelevant** [ASSUMPTION] | Setting the dues amount; spending dues; producing T-shirts. Refuted if any of these affects verification. |
+
+**(d) Solution decisions and the needs underneath**
+
+| Current decision | Need underneath |
+|---|---|
+| Account number and form link sent on WhatsApp | Members need to know how to pay and how to report payment |
+| Google Form collecting name, student ID, year, department and payment evidence | NACOS needs to link a payment to a member [ASSUMPTION: confirm by asking why each field is collected] |
+| PDF receipt sent by email | Members need proof of payment that they can keep and show |
+| Financial secretary's name and signature on the receipt | The receipt needs to be recognised as authentic [ASSUMPTION: confirm by asking why it is signed] |
+
+**(e) Still open**
+
+*For you:*
+1. What is NACOS's exact official name, and is your body the faculty's chapter or the wider association?
+2. Have the president and financial secretary **agreed** to interviews, and when?
+3. Did you pay once or more than once? Does "≥ 5 mins" mean at least 5 minutes?
+4. Did you see or receive anything after submitting the form, before the receipt?
+5. Was the receipt *required* for the T-shirt, or just what you showed?
+
+*For the executives:* questions 10 to 15 from my last list.
+
+## Points to be careful about
+
+- **A signature doesn't prove who verifies.** The financial secretary's name on the receipt suggests involvement, nothing more. Nor do you know that the president does this work. If not, you still need a second person who does.
+- **"About 20 minutes" is an estimate.** Don't use it as a baseline or target.
+- **Redaction isn't a scope decision.** It is a rule for handling your evidence. Apply it to receipts, account numbers and student IDs in your bundle.
+
+## Is it sufficient now?
+
+As a Stage 1 framing, **nearly**. You still need confirmed access, answers to your five questions, and a one-page version in your own words. The biggest risk is that the executives may see no problem here, so ask them early, without suggesting that there is one.
+
+**Group check:** _to be completed by the group_
+
+---
+
+# Prompt 8 (18:01)
+
+```text
+okay make me a prompt log of all this i can send put in github
+```
+
+# Response 8
+
+I'll put the whole conversation into one Markdown file, word for word, so it displays properly on GitHub.
+
+_[The AI created and sent PROMPT_LOG.md]_
+
+I've put the prompt log in `PROMPT_LOG.md`. It has all eight prompts in order, with my full responses to the first seven. I compiled it myself, so spot-check a few entries against this chat before you rely on it.
+
+**To put it on GitHub:** open your repository, choose **Add file → Upload files**, drop the file in and commit.
+
+**Before you submit it:**
+1. **Fill in the blanks:** your group number, who issued the prompts, and the "Group check" line under each response. Use that line to note what you found right, wrong or unsupported. Your critique reports must cite prompt numbers, so these notes will help.
+2. **Finish entry 8** by pasting this message under Response 8.
+3. **Add any other AI chats** your group has used, including failed or abandoned prompts. This file covers only this conversation.
+4. **Keep the prompts and responses unedited**, typing errors included. The only change I made was in Prompt 5, where the document's name replaces the attachment's file path.
+5. **Export it as a PDF for the final bundle.** The brief asks for the log in that format, so GitHub alone may not be enough.
+
+I'd keep the repository **private** while the project is running. The log names the executive roles you hope to interview, and later entries may include transcripts. Redact personal details from those before you paste them into any AI tool, so that the log never has to be edited afterwards.
+
+**Group check:** _to be completed by the group_
+
+---
+
+# Prompt 9 (18:04)
+
+```text
+we don't have a group name just SEN207 group project
+```
+
+# Response 9
+
+The AI updated the group name in this file, completed entry 8 and added this entry.
+
+**Group check:** _to be completed by the group_
 
